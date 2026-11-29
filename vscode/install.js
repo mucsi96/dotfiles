@@ -8,7 +8,8 @@ let vscodeDest
 let keybindingsSrc
 const extensions = [
   'andischerer.theme-atom-one-dark',
-  'ms-vscode.js-atom-grammar'
+  'ms-vscode.js-atom-grammar',
+  'mucsi96.terminal-dictation-controls'
 ]
 
 switch (os.platform()) {
@@ -39,4 +40,3 @@ shell.echo('Installing Visual Studio Code extensions')
 extensions.forEach((extension) => {
   shell.exec(`code --install-extension ${extension}`)
 })
-

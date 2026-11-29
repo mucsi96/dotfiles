@@ -1,4 +1,8 @@
 {
+  "terminal.integrated.commandsToSkipShell": [
+    "workbench.action.terminal.startVoice",
+    "workbench.action.terminal.stopVoice"
+  ],
   "git.enableSmartCommit": true,
   "git.confirmSync": false,
   "git.autofetch": true,

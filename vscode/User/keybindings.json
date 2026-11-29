@@ -1,5 +1,15 @@
 [
     {
+        "key": "ctrl+alt+space",
+        "command": "workbench.action.terminal.startVoice",
+        "when": "terminalFocus && !terminalDictationInProgress"
+    },
+    {
+        "key": "ctrl+alt+space",
+        "command": "workbench.action.terminal.stopVoice",
+        "when": "terminalDictationInProgress"
+    },
+    {
         "key": "ctrl+shift+d",
         "command": "editor.action.copyLinesUpAction",
         "when": "editorTextFocus && !editorReadonly"
