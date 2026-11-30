@@ -1,8 +1,15 @@
 {
   "terminal.integrated.commandsToSkipShell": [
-    "workbench.action.terminal.startVoice",
-    "workbench.action.terminal.stopVoice"
+    "terminalDictationControls.start",
+    "terminalDictationControls.stop"
   ],
+  "terminal.integrated.sendKeybindingsToShell": false,
+  "accessibility.signals.voiceRecordingStarted": {
+    "sound": "on"
+  },
+  "accessibility.signals.voiceRecordingStopped": {
+    "sound": "on"
+  },
   "git.enableSmartCommit": true,
   "git.confirmSync": false,
   "git.autofetch": true,

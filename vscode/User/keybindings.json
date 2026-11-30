@@ -1,12 +1,12 @@
 [
     {
         "key": "ctrl+alt+d",
-        "command": "workbench.action.terminal.startVoice",
-        "when": "terminalFocus && !terminalDictationInProgress"
+        "command": "terminalDictationControls.start",
+        "when": "terminalFocus && !terminalDictationInProgress && !terminalDictationControlsStarting"
     },
     {
         "key": "ctrl+alt+d",
-        "command": "workbench.action.terminal.stopVoice",
+        "command": "terminalDictationControls.stop",
         "when": "terminalDictationInProgress"
     },
     {

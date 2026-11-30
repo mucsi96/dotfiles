@@ -1,26 +1,50 @@
 ## Terminal dictation
 
-With dictation available in VS Code, focus the terminal running OpenCode and
-press **Ctrl+Alt+D** to start listening. Press it again to stop and insert
+With dictation available in VS Code and **Terminal Dictation Controls 0.1.4 or
+newer** installed, focus the terminal running OpenCode and press **Ctrl+Alt+D**.
+Wait for the start beep and red stop icon before speaking. Press it again to stop and insert
 the transcript, then review it and press Enter to submit.
 
 The bindings in `User/keybindings.json` select the start or stop command using
-`terminalDictationInProgress`. The stop binding remains available if focus moves
+`terminalDictationInProgress` and prevent repeated starts while
+`terminalDictationControlsStarting` is true. They call
+`terminalDictationControls.start` and `terminalDictationControls.stop` so startup
+tracking works. The stop binding remains available if focus moves
 while recording. `User/settings.json` routes both commands to VS Code rather
 than the terminal application.
 
 For an existing Windows installation, merge these two keybindings and the
-`terminal.integrated.commandsToSkipShell` entries into the matching files in
+`terminal.integrated.commandsToSkipShell` entries, `sendKeybindingsToShell: false`,
+and both recording sound settings into the matching files in
 `%APPDATA%\Code\User`. Preserve existing entries. Configure the local Windows
 VS Code client even when using Remote - SSH; no microphone setup is needed on
 the remote Linux host. These bindings control VS Code terminal dictation, not
 Windows voice typing or Copilot voice chat.
 
+### Recording sounds
+
+`User/settings.json` enables VS Code's built-in beeps with:
+
+```json
+{
+  "accessibility.signals.voiceRecordingStarted": {
+    "sound": "on"
+  },
+  "accessibility.signals.voiceRecordingStopped": {
+    "sound": "on"
+  }
+}
+```
+
+The start beep indicates built-in dictation is ready. The stop beep means
+recording has stopped; final transcription may still be finishing. If they are
+inaudible, check VS Code's volume in the system mixer and the selected audio output.
+
 ### Visible recording controls
 
 The [Terminal Dictation Controls extension](https://marketplace.visualstudio.com/items?itemName=mucsi96.terminal-dictation-controls)
-adds a microphone button when idle and a red stop square while VS Code reports
-terminal dictation active. It appears in the Terminal toolbar and terminal
+adds a microphone button when idle, a loading indicator during startup/model
+preparation, and a red stop square after startup completes. It appears in the Terminal toolbar and terminal
 editor tabs, outside the full-screen terminal display used by OpenCode.
 
 Install **Terminal Dictation Controls** by **mucsi96** from the Extensions view
@@ -34,8 +58,9 @@ code --install-extension mucsi96.terminal-dictation-controls
 ```
 
 `install.js` also includes the published extension in its installation list.
-Ctrl+Alt+D still works; the buttons follow VS Code's real dictation context,
-including preparation/finalization and automatic stops. The status bar can stay
+Ctrl+Alt+D uses the extension's startup tracking alongside VS Code's native
+session/model-preparation state. The red stop button can remain during final
+transcription after the stop beep. The status bar can stay
 hidden. The extension does not assign keyboard shortcuts automatically; keep the
 bindings above. Source, releases, and publishing are maintained in the dedicated
 [terminal-dictation-controls repository](https://github.com/mucsi96/terminal-dictation-controls).
