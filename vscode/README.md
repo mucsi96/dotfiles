@@ -1,25 +1,27 @@
 ## Terminal dictation
 
-With dictation available in VS Code and **Terminal Dictation Controls 0.1.4 or
+With dictation available in VS Code and **Terminal Dictation Controls 0.2.0 or
 newer** installed, focus the terminal running OpenCode and press **Ctrl+Alt+D**.
-Wait for the start beep and red stop icon before speaking. Press it again to stop and insert
-the transcript, then review it and press Enter to submit.
+Wait for the start beep and red stop icon before speaking. With the Windows overlay
+visible and the terminal focused, press **Enter** to stop and insert the transcript.
+That Enter is consumed by VS Code, not sent to OpenCode. Wait for the final text,
+review it, then press Enter again to submit. Use the toolbar stop button if the
+overlay is hidden or terminal focus has moved. Use the test VSIX until 0.2.0 is published.
 
-The bindings in `User/keybindings.json` select the start or stop command using
-`terminalDictationInProgress` and prevent repeated starts while
-`terminalDictationControlsStarting` is true. They call
-`terminalDictationControls.start` and `terminalDictationControls.stop` so startup
-tracking works. The stop binding remains available if focus moves
-while recording. `User/settings.json` routes both commands to VS Code rather
-than the terminal application.
+The binding in `User/keybindings.json` calls `terminalDictationControls.start`
+only when `terminalDictationInProgress` and `terminalDictationControlsStarting`
+are false. Ctrl+Alt+D is start-only; Enter-to-stop is supplied by the extension
+after startup completes. `User/settings.json` routes the start command to VS Code
+rather than the terminal application.
 
-For an existing Windows installation, merge these two keybindings and the
+For an existing Windows installation, merge this start keybinding and the
 `terminal.integrated.commandsToSkipShell` entries, `sendKeybindingsToShell: false`,
 and both recording sound settings into the matching files in
 `%APPDATA%\Code\User`. Preserve existing entries. Configure the local Windows
 VS Code client even when using Remote - SSH; no microphone setup is needed on
 the remote Linux host. These bindings control VS Code terminal dictation, not
 Windows voice typing or Copilot voice chat.
+Remove any older Ctrl+Alt+D binding for `terminalDictationControls.stop`.
 
 ### Recording sounds
 
@@ -61,8 +63,8 @@ code --install-extension mucsi96.terminal-dictation-controls
 Ctrl+Alt+D uses the extension's startup tracking alongside VS Code's native
 session/model-preparation state. The red stop button can remain during final
 transcription after the stop beep. The status bar can stay
-hidden. The extension does not assign keyboard shortcuts automatically; keep the
-bindings above. Source, releases, and publishing are maintained in the dedicated
+hidden. The extension supplies Enter-to-stop for its visible overlay; keep the
+start binding above for Ctrl+Alt+D. Source, releases, and publishing are maintained in the dedicated
 [terminal-dictation-controls repository](https://github.com/mucsi96/terminal-dictation-controls).
 
 ## Installing a font without admin right.

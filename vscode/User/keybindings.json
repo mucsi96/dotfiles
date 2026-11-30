@@ -5,11 +5,6 @@
         "when": "terminalFocus && !terminalDictationInProgress && !terminalDictationControlsStarting"
     },
     {
-        "key": "ctrl+alt+d",
-        "command": "terminalDictationControls.stop",
-        "when": "terminalDictationInProgress"
-    },
-    {
         "key": "ctrl+shift+d",
         "command": "editor.action.copyLinesUpAction",
         "when": "editorTextFocus && !editorReadonly"

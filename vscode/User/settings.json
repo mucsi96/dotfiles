@@ -1,7 +1,6 @@
 {
   "terminal.integrated.commandsToSkipShell": [
-    "terminalDictationControls.start",
-    "terminalDictationControls.stop"
+    "terminalDictationControls.start"
   ],
   "terminal.integrated.sendKeybindingsToShell": false,
   "accessibility.signals.voiceRecordingStarted": {
