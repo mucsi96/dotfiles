@@ -1,7 +1,7 @@
 ## Terminal dictation
 
 With dictation available in VS Code, focus the terminal running OpenCode and
-press **Ctrl+Alt+Space** to start listening. Press it again to stop and insert
+press **Ctrl+Alt+D** to start listening. Press it again to stop and insert
 the transcript, then review it and press Enter to submit.
 
 The bindings in `User/keybindings.json` select the start or stop command using
@@ -34,7 +34,7 @@ code --install-extension mucsi96.terminal-dictation-controls
 ```
 
 `install.js` also includes the published extension in its installation list.
-Ctrl+Alt+Space still works; the buttons follow VS Code's real dictation context,
+Ctrl+Alt+D still works; the buttons follow VS Code's real dictation context,
 including preparation/finalization and automatic stops. The status bar can stay
 hidden. The extension does not assign keyboard shortcuts automatically; keep the
 bindings above. Source, releases, and publishing are maintained in the dedicated

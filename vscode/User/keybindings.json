@@ -1,11 +1,11 @@
 [
     {
-        "key": "ctrl+alt+space",
+        "key": "ctrl+alt+d",
         "command": "workbench.action.terminal.startVoice",
         "when": "terminalFocus && !terminalDictationInProgress"
     },
     {
-        "key": "ctrl+alt+space",
+        "key": "ctrl+alt+d",
         "command": "workbench.action.terminal.stopVoice",
         "when": "terminalDictationInProgress"
     },
